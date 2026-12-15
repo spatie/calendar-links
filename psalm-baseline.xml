@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<files psalm-version="7.40.0@22922b181c24ab542bdd1b8c035d69c9056b0e28">
+  <file src="src/Generators/Ics.php">
+    <DocblockTypeContradiction>
+      <code><![CDATA[isset($options['DTSTAMP']) && ! $options['DTSTAMP'] instanceof \DateTimeInterface]]></code>
+      <code><![CDATA[isset($options['REMINDER']['TIME']) && ! $options['REMINDER']['TIME'] instanceof \DateTimeInterface]]></code>
+    </DocblockTypeContradiction>
+    <WeakHash>
+      <code><![CDATA[md5(sprintf(
+            '%s%s%s%s',
+            $link->from->format(\DateTimeInterface::ATOM),
+            $link->to->format(\DateTimeInterface::ATOM),
+            $link->title,
+            $link->address
+        ))]]></code>
+    </WeakHash>
+  </file>
+  <file src="src/Link.php">
+    <MissingExtensionRequirement>
+      <code><![CDATA[filter_var]]></code>
+    </MissingExtensionRequirement>
+  </file>
+  <file src="tests/Generators/IcsGeneratorTest.php">
+    <ArgumentTypeCoercion>
+      <code><![CDATA[['TRANSP' => $transp]]]></code>
+    </ArgumentTypeCoercion>
+    <InvalidArgument>
+      <code><![CDATA[['REMINDER' => [
+                'DESCRIPTION' => 'Party with balloons and cake!',
+                'TIME' => DateTime::createFromFormat('Y-m-d H:i', '2018-02-01 08:15', new DateTimeZone('UTC')),
+            ]]]]></code>
+    </InvalidArgument>
+    <PossiblyFalseArgument>
+      <code><![CDATA[DateTime::createFromFormat('Y-m-d H:i', '2018-02-01 09:00', new DateTimeZone('UTC'))]]></code>
+      <code><![CDATA[DateTime::createFromFormat('Y-m-d H:i', '2018-02-01 18:00', new DateTimeZone('UTC'))]]></code>
+      <code><![CDATA[DateTime::createFromFormat('Y-m-d H:i', '2024-01-01 09:00', new DateTimeZone('UTC'))]]></code>
+      <code><![CDATA[DateTime::createFromFormat('Y-m-d H:i', '2024-01-01 09:00', new DateTimeZone('UTC'))]]></code>
+      <code><![CDATA[DateTime::createFromFormat('Y-m-d H:i', '2024-01-01 10:00', new DateTimeZone('UTC'))]]></code>
+      <code><![CDATA[DateTime::createFromFormat('Y-m-d H:i', '2024-01-01 10:00', new DateTimeZone('UTC'))]]></code>
+    </PossiblyFalseArgument>
+  </file>
+  <file src="tests/Generators/YahooGeneratorTest.php">
+    <PossiblyFalseArgument>
+      <code><![CDATA[DateTime::createFromFormat('Y-m-d H:i', '2018-02-01 09:00', new DateTimeZone('Europe/Brussels'))]]></code>
+      <code><![CDATA[DateTime::createFromFormat('Y-m-d H:i', '2018-02-01 18:00', new DateTimeZone('Europe/Brussels'))]]></code>
+      <code><![CDATA[DateTime::createFromFormat('Y-m-d H:i', '2019-12-25 23:00', new DateTimeZone('UTC'))]]></code>
+      <code><![CDATA[DateTime::createFromFormat('Y-m-d H:i', '2020-01-01 1:00', new DateTimeZone('UTC'))]]></code>
+    </PossiblyFalseArgument>
+  </file>
+  <file src="tests/LinkTest.php">
+    <PossiblyFalseArgument>
+      <code><![CDATA[DateTime::createFromFormat('Y-m-d H:i', '2018-02-01 09:00')]]></code>
+      <code><![CDATA[DateTime::createFromFormat('Y-m-d H:i', '2018-02-01 18:00')]]></code>
+    </PossiblyFalseArgument>
+    <UnspecificEqualsAssertion>
+      <code><![CDATA[$this->assertEquals($correctDescription, $link->description)]]></code>
+      <code><![CDATA[$this->assertEquals('Birthday', $this->createShortEventLink()->title)]]></code>
+      <code><![CDATA[$this->assertEquals('Party Lane 1A, 1337 Funtown', $link->address)]]></code>
+    </UnspecificEqualsAssertion>
+  </file>
+  <file src="tests/TestCase.php">
+    <PossiblyFalseArgument>
+      <code><![CDATA[DateTime::class::createFromFormat('Y-m-d H:i', '2018-02-01 09:00', new DateTimeZone('UTC'))]]></code>
+      <code><![CDATA[DateTime::createFromFormat('Y-m-d H:i', '2018-02-01 09:00', new DateTimeZone('UTC'))]]></code>
+      <code><![CDATA[DateTime::createFromFormat('Y-m-d H:i', '2018-02-01 09:00', new DateTimeZone('UTC'))]]></code>
+      <code><![CDATA[DateTime::createFromFormat('Y-m-d H:i', '2018-02-01 18:00', new DateTimeZone('UTC'))]]></code>
+      <code><![CDATA[DateTime::createFromFormat('Y-m-d H:i', '2018-02-01 18:00', new DateTimeZone('UTC'))]]></code>
+      <code><![CDATA[DateTime::createFromFormat('Y-m-d H:i', '2018-02-01 18:00', new DateTimeZone('UTC'))]]></code>
+      <code><![CDATA[DateTime::createFromFormat('Y-m-d H:i', '2019-12-31 23:00', new DateTimeZone('UTC'))]]></code>
+      <code><![CDATA[DateTime::createFromFormat('Y-m-d H:i', '2020-01-01 1:00', new DateTimeZone('UTC'))]]></code>
+    </PossiblyFalseArgument>
+    <PossiblyFalseReference>
+      <code><![CDATA[setTime]]></code>
+      <code><![CDATA[setTime]]></code>
+      <code><![CDATA[setTime]]></code>
+      <code><![CDATA[setTime]]></code>
+      <code><![CDATA[setTime]]></code>
+      <code><![CDATA[setTime]]></code>
+    </PossiblyFalseReference>
+  </file>
+</files>

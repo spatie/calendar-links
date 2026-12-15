@@ -588,7 +588,7 @@ final class IcsGeneratorTest extends TestCase
         $this->assertStringContainsString("LOCATION:Tab\tkept\\, comma\\; semicolon\\\\ backslash\\nnewline", $output);
     }
 
-    /** @test */
+    #[Test]
     public function it_escapes_backslashes_in_text_fields(): void
     {
         $link = Link::create(
@@ -603,7 +603,7 @@ final class IcsGeneratorTest extends TestCase
         $this->assertStringContainsString('DESCRIPTION:Path: C:\\\\Users\\\\test', $output);
     }
 
-    /** @test */
+    #[Test]
     public function it_escapes_newlines_as_backslash_n(): void
     {
         $link = Link::create(

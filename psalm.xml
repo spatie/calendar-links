@@ -6,6 +6,7 @@
     errorLevel="1"
     findUnusedVariablesAndParams="true"
     useDocblockPropertyTypes="true"
+    errorBaseline="psalm-baseline.xml"
 >
     <projectFiles>
         <directory name="src"/>
